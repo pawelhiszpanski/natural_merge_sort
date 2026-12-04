@@ -62,9 +62,13 @@ Disk operations are encapsulated in a separate logic layer (`class Tape`) simula
   };
   ```
 - **Sorting key:** Least Common Multiple (LCM) of the absolute values of the three fields:
-  $$K(r) = \operatorname{LCM}(|a|, |b|, |c|)$$
-- **Key calculation:** Computed using the Euclidean algorithm for $\operatorname{GCD}(a, b)$ and:
-  $$\operatorname{LCM}(a, b) = \left(\frac{a}{\operatorname{GCD}(a, b)}\right) \cdot b$$
+
+  $$K(r) = \mathrm{LCM}(|a|, |b|, |c|)$$
+
+- **Key calculation:** Computed using the Euclidean algorithm for $\mathrm{GCD}(a, b)$ and:
+
+  $$\mathrm{LCM}(a, b) = \left(\frac{a}{\mathrm{GCD}(a, b)}\right) \cdot b$$
+
   All intermediate calculations in `gcd()` and `lcmKey()` use 64-bit integers (`long long`) to prevent arithmetic overflow.
 - **Ordering relation:** Record $r_1$ precedes (or equals) $r_2$ if $K(r_1) \le K(r_2)$.
 
@@ -82,7 +86,7 @@ The program supports three input modes via a console menu:
    6 10 3
    2 8 11
    ```
-   *(For `(12, 5, 7)`, $\operatorname{LCM}(12, 5, 7) = 420$.)*
+   *(For `(12, 5, 7)`, $\mathrm{LCM}(12, 5, 7) = 420$.)*
 
 An optional **step mode** prints the contents of all three tapes after every distribution and merge sub-phase. At the end, the program prints the sorted tape and total phases, block reads, and block writes.
 
